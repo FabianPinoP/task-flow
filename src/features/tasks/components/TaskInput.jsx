@@ -2,13 +2,14 @@ import { useState } from "react"
 import { Plus } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { isValidTaskText } from "@/lib/validation"
 
 export function TaskInput({ onAdd }) {
   const [value, setValue] = useState("")
 
   function handleSubmit(e) {
     e.preventDefault()
-    if (!value.trim()) return
+    if (!isValidTaskText(value)) return
     onAdd(value)
     setValue("")
   }
@@ -22,7 +23,7 @@ export function TaskInput({ onAdd }) {
         className="flex-1"
         aria-label="Nueva tarea"
       />
-      <Button type="submit" disabled={!value.trim()} aria-label="Agregar tarea">
+      <Button type="submit" disabled={!isValidTaskText(value)} aria-label="Agregar tarea">
         <Plus className="h-4 w-4" />
         Agregar
       </Button>

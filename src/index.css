@@ -53,3 +53,13 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 }
+
+@layer components {
+  .text-primary { color: hsl(var(--primary)); }
+  .text-foreground { color: hsl(var(--foreground)); }
+  .text-muted { color: hsl(var(--muted-foreground)); }
+  .text-destructive { color: hsl(var(--destructive)); }
+  .bg-card { background-color: hsl(var(--card)); }
+  .bg-background { background-color: hsl(var(--background)); }
+  .border-default { border-color: hsl(var(--border)); }
+}

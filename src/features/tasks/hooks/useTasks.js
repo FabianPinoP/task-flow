@@ -1,28 +1,15 @@
-import { useState } from "react"
-
-const STORAGE_KEY = "taskflow-tasks"
-
-function loadTasks() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? JSON.parse(raw) : []
-  } catch {
-    return []
-  }
-}
-
-function saveTasks(tasks) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
-}
+import { useState, useMemo } from "react"
+import { loadTasks, saveTasks } from "../storage"
+import { isValidTaskText, trimText } from "@/lib/validation"
 
 export function useTasks() {
   const [tasks, setTasks] = useState(loadTasks)
 
   function addTask(text) {
-    if (!text.trim()) return
+    if (!isValidTaskText(text)) return
     const newTask = {
       id: crypto.randomUUID(),
-      text: text.trim(),
+      text: trimText(text),
       completed: false,
       createdAt: new Date().toISOString(),
     }
@@ -46,9 +33,9 @@ export function useTasks() {
   }
 
   function updateTask(id, newText) {
-    if (!newText.trim()) return
+    if (!isValidTaskText(newText)) return
     const updated = tasks.map(task =>
-      task.id === id ? { ...task, text: newText.trim() } : task
+      task.id === id ? { ...task, text: trimText(newText) } : task
     )
     setTasks(updated)
     saveTasks(updated)
@@ -60,8 +47,8 @@ export function useTasks() {
     saveTasks(updated)
   }
 
-  const pending = tasks.filter(t => !t.completed).length
-  const completed = tasks.filter(t => t.completed).length
+  const pending = useMemo(() => tasks.filter(t => !t.completed).length, [tasks])
+  const completed = useMemo(() => tasks.filter(t => t.completed).length, [tasks])
 
   return { tasks, addTask, toggleTask, updateTask, deleteTask, clearCompleted, pending, completed }
 }

@@ -2,7 +2,6 @@ import { ClipboardList } from "lucide-react"
 import { TaskItem } from "./TaskItem"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-
 export function TaskList({ tasks, onToggle, onDelete, onUpdate, onClearCompleted, pending, completed }) {
   if (tasks.length === 0) {
     return (
@@ -15,7 +14,7 @@ export function TaskList({ tasks, onToggle, onDelete, onUpdate, onClearCompleted
   }
 
   return (
-    <section aria-label="Lista de tareas">
+    <section aria-label="Lista de tareas" aria-live="polite">
       <div className="flex items-center justify-between mb-3">
         <div className="flex gap-2">
           <Badge variant="secondary">{pending} pendiente{pending !== 1 ? "s" : ""}</Badge>

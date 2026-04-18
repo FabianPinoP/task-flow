@@ -1,19 +1,16 @@
 import { useState, useEffect } from "react"
+import { STORAGE_KEYS } from "@/lib/constants"
+import { applyTheme } from "@/lib/theme"
 
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
-    const stored = localStorage.getItem("taskflow-theme")
+    const stored = localStorage.getItem(STORAGE_KEYS.THEME)
     return stored || "light"
   })
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === "dark") {
-      root.classList.add("dark")
-    } else {
-      root.classList.remove("dark")
-    }
-    localStorage.setItem("taskflow-theme", theme)
+    applyTheme(theme)
+    localStorage.setItem(STORAGE_KEYS.THEME, theme)
   }, [theme])
 
   function toggleTheme() {
